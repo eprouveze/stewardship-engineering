@@ -92,6 +92,7 @@ Stewardship Engineering is an architectural doctrine implemented through three d
 ## Related Reading
 
 - [Stewardship Engineering: How Agents Earn Autonomy](https://emmanuel.prouveze.fr/writing/stewardship-engineering) — The founding manifesto
+- [System-1 Triage vs. Deterministic Verification & Collision Gates](docs/system-one-triage-and-collision-gates.md) — Empirical field note on the One-Second Boundary and merge-time capability collision gates
 - [How I Gave My AI a Memory](https://emmanuel.prouveze.fr/writing/how-i-gave-my-ai-a-memory) — The genesis of Anamnesis
 - [Memory as a Single Point of Failure](https://emmanuel.prouveze.fr/writing/memory-single-point-of-failure) — Distributed memory resilience
 - [25 Billion Tokens](https://emmanuel.prouveze.fr/writing/25-billion-tokens) — Operating autonomous agent fleets at scale
