@@ -40,7 +40,7 @@ Production telemetry across **22,111 live calls** (`13.73M` input tokens, `1.89M
 At **Rung 6**, agents and operators continuously add new skills, tool wrappers, routes, and UI action cards. Adding a 15th card or 147th skill can silently hijack triggers that belonged to an existing one — a failure mode invisible to single-unit tests.
 
 **Stewardship Rule — Gate Merges on Pairwise Collision Evals:**
-- **Skills / Agent Triggers:** Before merging a new or edited skill, run a pairwise trigger-overlap eval across the live catalog (`skill_collision_eval.py`). Catch duplicate names and overlapping trigger phrases at PR time, not in production routing.
+- **Skills / Agent Triggers:** Before merging a new or edited skill, run a pairwise trigger-overlap eval comparing the proposed skill (both frontmatter `name` and quoted/tokenized trigger phrases) against the entire existing catalog. Catch duplicate names and overlapping trigger phrases at PR time, not in production routing.
 - **UI Action Cards / Routers:** Maintain a fixed, labeled multi-class eval set covering every card plus the escape hatch (`"freeform"` / `"question libre"` / `"just chat"`), failing CI if overall accuracy drops or any card pair exceeds a collision ceiling.
 
 ---
