@@ -92,9 +92,10 @@ nav .links a:hover{color:var(--ink)}
 /* loop svg */
 .loop{width:100%;height:auto;display:block}
 .loop .node{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.loop .node.guard{fill:var(--accent-soft);stroke:var(--accent)}
 .loop .node.hot{fill:var(--ink);stroke:var(--ink)}
-.loop .t{font:600 17px Inter,sans-serif;fill:var(--ink)}
-.loop .s{font:400 13px Inter,sans-serif;fill:var(--muted)}
+.loop .t{font:600 16px Inter,sans-serif;fill:var(--ink)}
+.loop .s{font:400 12px Inter,sans-serif;fill:var(--muted)}
 .loop .hot-t{fill:var(--bg)}
 .loop .hot-s{fill:var(--faint)}
 .loop .arc{fill:none;stroke:var(--faint);stroke-width:1.5}
@@ -125,6 +126,8 @@ nav .links a:hover{color:var(--ink)}
 .prim .tag{font:500 11px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;display:block}
 .prim.new{background:var(--gold-soft)}
 .prim.new .tag{color:var(--gold)}
+.prim.wide{grid-column:1/-1;background:var(--accent-soft)}
+.prim.wide .tag{color:var(--accent)}
 
 /* writing */
 .posts{list-style:none;margin:32px 0 0;padding:0}
@@ -215,41 +218,45 @@ footer a{color:var(--muted)}
       <h2 style="margin:14px 0 20px">Earned autonomy</h2>
       <div class="body">
         <p>Trust cannot come from how confident an agent sounds. So trust is made testable.</p>
-        <p>Before any real action, the agent writes a <strong>falsifiable prediction</strong>: a claim, the exact check, a baseline, a horizon. It goes to an append-only <strong>outcome ledger</strong>. Later a deliberately <strong>dumb verifier</strong> settles it, true or false.</p>
-        <p>Authority becomes a meter read per model and per task class. It is designed to widen as predictions hold and narrow the moment they slip. No certificate to bank. "Autonomous" and "unsupervised" are different words, and the distance between them is what gets earned.</p>
+        <p>Before any real action, the agent writes a <strong>falsifiable prediction</strong>: a claim, the exact check, a baseline, a horizon. A deterministic <strong>semantic envelope</strong> then guards side effects against domain rules and live entity state, returning structured repair feedback on block. Everything goes to an append-only <strong>outcome ledger</strong>, and a deliberately <strong>dumb verifier</strong> settles predictions, true or false.</p>
+        <p>Authority becomes a meter read per model and per task class. It widens as predictions hold and narrows when they slip or when blocked guardrail attempts repeat. No certificate to bank. "Autonomous" and "unsupervised" are different words, and the distance between them is what gets earned.</p>
         <p style="font-size:15px">Today the meter runs in shadow mode: it scores, it does not yet move permissions. <a href="https://emmanuel.prouveze.fr/writing/stewardship-engineering">The essay</a> keeps the honest status.</p>
       </div>
     </div>
-    <svg class="loop" viewBox="0 0 560 470" role="img" aria-label="The earned-autonomy loop: predict, act, verify, adjust the authority meter, with every prediction recorded in an outcome ledger">
+    <svg class="loop" viewBox="0 0 580 480" role="img" aria-label="The earned-autonomy loop: predict, guard with a semantic envelope, act, verify, adjust the authority meter, with bets and blocked attempts recorded in an append-only ledger">
       <defs>
         <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--faint)"/></marker>
       </defs>
-      <path class="arc" d="M205 70 C 260 52, 300 52, 355 70" marker-end="url(#a)"/>
-      <path class="arc" d="M470 112 C 505 160, 505 200, 470 248" marker-end="url(#a)"/>
-      <path class="arc" d="M355 292 C 300 310, 260 310, 205 292" marker-end="url(#a)"/>
-      <path class="arc" d="M90 248 C 55 200, 55 160, 90 112" marker-end="url(#a)"/>
-      <rect class="node" x="30" y="40" width="175" height="72" rx="36"/>
-      <text class="t" x="117" y="72" text-anchor="middle">Predict</text>
-      <text class="s" x="117" y="92" text-anchor="middle">a falsifiable claim</text>
-      <rect class="node" x="355" y="40" width="175" height="72" rx="36"/>
-      <text class="t" x="442" y="72" text-anchor="middle">Act</text>
-      <text class="s" x="442" y="92" text-anchor="middle">inside the envelope</text>
-      <rect class="node hot" x="355" y="250" width="175" height="72" rx="36"/>
-      <text class="t hot-t" x="442" y="282" text-anchor="middle">Verify</text>
-      <text class="s hot-s" x="442" y="302" text-anchor="middle">a dumb check settles it</text>
-      <rect class="node" x="30" y="250" width="175" height="72" rx="36"/>
-      <text class="t" x="117" y="282" text-anchor="middle">Adjust</text>
-      <text class="s" x="117" y="302" text-anchor="middle">the authority meter</text>
+      <path class="arc" d="M170 74 L208 74" marker-end="url(#a)"/>
+      <path class="arc" d="M366 74 L404 74" marker-end="url(#a)"/>
+      <path class="arc" d="M486 112 C 495 168, 480 212, 456 246" marker-end="url(#a)"/>
+      <path class="arc" d="M352 286 L230 286" marker-end="url(#a)"/>
+      <path class="arc" d="M108 246 C 84 212, 76 168, 92 114" marker-end="url(#a)"/>
+      <rect class="node" x="16" y="38" width="154" height="72" rx="36"/>
+      <text class="t" x="93" y="69" text-anchor="middle">Predict</text>
+      <text class="s" x="93" y="89" text-anchor="middle">a falsifiable claim</text>
+      <rect class="node guard" x="212" y="38" width="154" height="72" rx="36"/>
+      <text class="t" x="289" y="69" text-anchor="middle">Guard</text>
+      <text class="s" x="289" y="89" text-anchor="middle">domain &amp; state check</text>
+      <rect class="node" x="408" y="38" width="154" height="72" rx="36"/>
+      <text class="t" x="485" y="69" text-anchor="middle">Act</text>
+      <text class="s" x="485" y="89" text-anchor="middle">inside the envelope</text>
+      <rect class="node hot" x="355" y="250" width="185" height="72" rx="36"/>
+      <text class="t hot-t" x="447" y="281" text-anchor="middle">Verify</text>
+      <text class="s hot-s" x="447" y="301" text-anchor="middle">a dumb check settles it</text>
+      <rect class="node" x="40" y="250" width="185" height="72" rx="36"/>
+      <text class="t" x="132" y="281" text-anchor="middle">Adjust</text>
+      <text class="s" x="132" y="301" text-anchor="middle">the authority meter</text>
       <g>
-        <path class="up" d="M268 150 l12 -14 l12 14z"/>
-        <path class="down" d="M268 212 l12 14 l12 -14z"/>
-        <text class="s" x="280" y="186" text-anchor="middle">widen / narrow</text>
+        <path class="up" d="M278 158 l12 -14 l12 14z"/>
+        <path class="down" d="M278 214 l12 14 l12 -14z"/>
+        <text class="s" x="290" y="191" text-anchor="middle">widen / narrow</text>
       </g>
-      <rect class="ledger" x="90" y="370" width="380" height="72" rx="10"/>
-      <text class="lt" x="280" y="398" text-anchor="middle">OUTCOME LEDGER · APPEND-ONLY</text>
-      <text class="ls" x="280" y="422" text-anchor="middle">every bet recorded before the action, settled after</text>
-      <path class="arc" d="M117 322 L117 370" stroke-dasharray="3 4"/>
-      <path class="arc" d="M442 322 L442 370" stroke-dasharray="3 4"/>
+      <rect class="ledger" x="90" y="372" width="400" height="72" rx="10"/>
+      <text class="lt" x="290" y="400" text-anchor="middle">OUTCOME &amp; VIOLATION LEDGER · APPEND-ONLY</text>
+      <text class="ls" x="290" y="424" text-anchor="middle">every bet and blocked attempt recorded, settled after</text>
+      <path class="arc" d="M132 322 L132 372" stroke-dasharray="3 4"/>
+      <path class="arc" d="M447 322 L447 372" stroke-dasharray="3 4"/>
     </svg>
   </div>
 </section>
@@ -257,15 +264,16 @@ footer a{color:var(--muted)}
 <section id="primitives">
   <div class="wrap">
     <div class="eyebrow">The primitives</div>
-    <h2 style="margin:14px 0 14px">Six pieces, whoever's agent you run</h2>
-    <p class="lede" style="font-size:19px">Most are applications of patterns other people named. The outcome ledger is the new part.</p>
+    <h2 style="margin:14px 0 14px">Seven pieces, whoever's agent you run</h2>
+    <p class="lede" style="font-size:19px">Most are applications of patterns other people named. The outcome ledger and semantic envelopes close the loop.</p>
     <div class="prims">
       <div class="prim"><span class="tag">Boundary</span><h3>The envelope</h3><p>A blast-radius boundary around what an unattended cycle may do. Reversible work runs free; irreversible work is staged for a human, until it is earned.</p></div>
-      <div class="prim new"><span class="tag">New</span><h3>The outcome ledger</h3><p>Agent-authored predictions, settled by a dumb verifier, feeding the trust meter.</p></div>
+      <div class="prim new"><span class="tag">Ledger</span><h3>The outcome ledger</h3><p>Agent-authored predictions, settled by a dumb verifier, feeding the trust meter.</p></div>
       <div class="prim"><span class="tag">Memory</span><h3>Memory in custody</h3><p>Knowledge durable across sessions and machines, not re-explained every morning.</p></div>
       <div class="prim"><span class="tag">Cost</span><h3>Cost-tiered loop</h3><p>A cheap deterministic gate every cycle; a capable model only when there is real work.</p></div>
       <div class="prim"><span class="tag">Routing</span><h3>Model routing + council</h3><p>Taint, then availability, capability, cost. A multi-provider council for load-bearing calls.</p></div>
       <div class="prim"><span class="tag">Recovery</span><h3>State in git</h3><p>The agent's whole working state as plain files, committed every cycle. Lose the machine, clone, relaunch.</p></div>
+      <div class="prim wide"><span class="tag">Guard</span><h3>Semantic envelopes</h3><p>One declarative domain spec compiles compact prompt rules, enforces a deterministic pre-action gate with structured repair feedback, and logs per-rule violations back to the trust meter.</p></div>
     </div>
   </div>
 </section>
@@ -283,17 +291,17 @@ footer a{color:var(--muted)}
       </a>
       <a class="card" href="https://github.com/eprouveze/heartbeat">
         <div class="top"><h3>heartbeat</h3><span class="role">The loop</span></div>
-        <p>An autonomous work loop for a Claude Code session. Wakes itself, reads ground truth, advances one item per tick inside a hard envelope, logs every tick, and queues anything irreversible to a human.</p>
+        <p>An autonomous work loop for a Claude Code session. Wakes itself, enforces Semantic Envelope gates with repair feedback and out-of-band violation spooling, advances one item per tick, and queues anything irreversible to a human.</p>
         <span class="repo">github.com/eprouveze/heartbeat</span>
       </a>
       <a class="card" href="https://github.com/eprouveze/rightmodel">
         <div class="top"><h3>rightmodel</h3><span class="role">Routing + trust</span></div>
-        <p>Earn-as-you-route model selection: a taint, availability, capability and cost cascade, a multi-provider council, and a falsifiable outcome ledger that earns autonomy per model and task class.</p>
+        <p>Earn-as-you-route model selection: a taint, availability, capability and cost cascade, a multi-provider council, a falsifiable outcome ledger, and guardrail violation telemetry that penalizes repeated blocked attempts.</p>
         <span class="repo">github.com/eprouveze/rightmodel</span>
       </a>
       <a class="card" href="https://github.com/eprouveze/anamnesis">
         <div class="top"><h3>anamnesis</h3><span class="role">Memory</span></div>
-        <p>Persistent memory as a git-native build artifact. Writes are commits, CI indexes and embeds, every machine is a disposable replica. No machine is primary.</p>
+        <p>Persistent memory as a git-native build artifact with materialized ontology tables. Writes are commits, CI indexes and embeds, disposable replicas serve sub-50ms recall plus millisecond pre-execution entity-state checks.</p>
         <span class="repo">github.com/eprouveze/anamnesis</span>
       </a>
     </div>
@@ -339,6 +347,7 @@ footer a{color:var(--muted)}
       <li><b>Closest cousin</b><a href="https://www.frontiersin.org/articles/10.3389/frobt.2023.1294533/full">Event-triggered robot self-assessment (ET-GOA)</a>, Conlon, Ahmed &amp; Szafir</li>
       <li><b>Adoption as a map</b><a href="https://every.to/guides/the-eight-levels-of-ai-adoption">The Eight Levels of AI Adoption</a>, Every</li>
       <li><b>The loop moment</b><a href="https://techcrunch.com/2026/06/22/the-ai-world-is-getting-loopy/">The AI World Is Getting Loopy</a>, TechCrunch</li>
+      <li><b>Semantic guardrails</b><a href="https://dev.to/fcoyle">Your Agent Needs a Schema, Not a Better Prompt</a>, Frank Coyle (Ontologies as Guardrails for Agents)</li>
     </ul>
   </div>
 </section>
