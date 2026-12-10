@@ -1,0 +1,12 @@
+# Stewardship Engineering
+
+> Operating an AI agent as a custodian of your work: unattended, accountable, over months. By Emmanuel Prouvèze.
+
+## Essays (Markdown)
+- [Zero-Churn Repository Custody](https://stewardshipengineering.com/zero-churn-repository-custody.md)
+- [Stop Using Git as an Agent Database](https://stewardshipengineering.com/medium-stop-using-git-as-agent-database.md)
+- [System One Triage and Collision Gates](https://stewardshipengineering.com/system-one-triage-and-collision-gates.md)
+
+## Feeds & Discovery
+- [Sitemap](https://stewardshipengineering.com/sitemap.xml)
+- [RSS Feed](https://stewardshipengineering.com/feed.xml)

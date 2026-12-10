@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Stewardship Engineering</title>
+    <link>https://stewardshipengineering.com/</link>
+    <description>Operating an AI agent as a custodian of your work: unattended, accountable, over months.</description>
+    <language>en</language>
+    <atom:link href="https://stewardshipengineering.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Zero-Churn Repository Custody</title>
+      <link>https://stewardshipengineering.com/zero-churn-repository-custody.md</link>
+      <guid>https://stewardshipengineering.com/zero-churn-repository-custody.md</guid>
+      <description>How to keep repositories clean under autonomous agent custody.</description>
+    </item>
+    <item>
+      <title>Stop Using Git as an Agent Database</title>
+      <link>https://stewardshipengineering.com/medium-stop-using-git-as-agent-database.md</link>
+      <guid>https://stewardshipengineering.com/medium-stop-using-git-as-agent-database.md</guid>
+      <description>Why Git history should not be used as an operational state store for agents.</description>
+    </item>
+    <item>
+      <title>System One Triage and Collision Gates</title>
+      <link>https://stewardshipengineering.com/system-one-triage-and-collision-gates.md</link>
+      <guid>https://stewardshipengineering.com/system-one-triage-and-collision-gates.md</guid>
+      <description>Fast triage and collision prevention for multi-agent fleets.</description>
+    </item>
+  </channel>
+</rss>
